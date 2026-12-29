@@ -1,0 +1,21 @@
+# Dependencies (never commit from Windows — breaks Vercel Linux builds!)
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
