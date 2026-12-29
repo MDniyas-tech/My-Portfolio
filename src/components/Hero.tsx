@@ -1,0 +1,106 @@
+import React from 'react';
+import { ArrowDownRight, Mail } from 'lucide-react';
+import { HeroPortrait } from './HeroPortrait';
+import { LightStreaks } from './LightStreaks';
+import { PORTFOLIO_CONFIG } from '../data/portfolio';
+
+interface HeroProps {
+  ready: boolean;
+}
+
+/**
+ * Clean static Hero layout (all entrance, scroll, aperture, and warp-streak animations removed).
+ */
+export const Hero: React.FC<HeroProps> = ({ ready }) => {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+
+  return (
+    <section
+      id="home"
+      className="relative flex min-h-screen w-full items-center overflow-hidden pt-16"
+    >
+      {/* Subtle ambient hero-scoped crimson wash */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 72% at 68% 48%, rgba(155,8,6,0.28) 0%, rgba(90,4,4,0.18) 46%, rgba(16,4,4,0.08) 76%), linear-gradient(90deg, rgba(12,4,4,0.82) 0%, rgba(22,4,4,0.48) 32%, rgba(14,3,3,0.08) 62%, rgba(10,2,2,0.18) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Seamless full-color Hero Portrait on the right */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[2] hidden w-full md:flex md:w-[60%] lg:w-[62%]">
+        <HeroPortrait ready={ready} />
+      </div>
+
+      {/* Static diagonal SVG accent lines */}
+      <LightStreaks variant="hero" className="z-[3]" />
+
+      {/* Subtle bottom fade into Stats Strip */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-28"
+        style={{
+          background: 'linear-gradient(180deg, rgba(9,9,9,0) 0%, rgba(14,2,2,0.52) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Left Typography & Compact Pill Actions */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
+        <div className="max-w-lg">
+          <p className="mb-2 font-heading text-[11px] font-bold uppercase tracking-[0.28em] text-[#FF3A12]">
+            {PORTFOLIO_CONFIG.eyebrow}
+          </p>
+
+          <h1 className="font-heading text-[clamp(2.8rem,5.4vw,4.7rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-white">
+            {PORTFOLIO_CONFIG.brandName}
+          </h1>
+
+          <p className="mt-3 max-w-sm text-xs font-medium uppercase leading-relaxed tracking-[0.16em] text-[#C4BCBC] sm:text-[13px]">
+            {PORTFOLIO_CONFIG.heroRoles[0]} &amp; {PORTFOLIO_CONFIG.heroRoles[1]}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => scrollTo('projects')}
+              className="btn-crimson-glow inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-white"
+            >
+              <span>View Work</span>
+              <ArrowDownRight size={14} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-5 py-2.5 font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-white/90 backdrop-blur-md hover:border-[#FF1010]/75 hover:bg-[#FF1010]/15 hover:text-white"
+            >
+              <Mail size={13} className="text-[#FF3A12]" />
+              <span>Contact</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Portrait (transparent PNG cutout with subtle matching maroon-crimson glow) */}
+        <div className="mt-8 flex justify-center md:hidden">
+          <img
+            src={PORTFOLIO_CONFIG.heroImage}
+            alt={`${PORTFOLIO_CONFIG.brandName} portrait`}
+            className="h-auto w-full max-w-[300px] object-contain"
+            style={{
+              filter:
+                'drop-shadow(0 0 16px rgba(186,24,52,0.42)) drop-shadow(0 0 36px rgba(132,10,30,0.3)) drop-shadow(0 18px 36px rgba(0,0,0,0.58))',
+              WebkitMaskImage:
+                'linear-gradient(180deg, black 0%, black 90%, transparent 100%)',
+              maskImage:
+                'linear-gradient(180deg, black 0%, black 90%, transparent 100%)',
+            }}
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
