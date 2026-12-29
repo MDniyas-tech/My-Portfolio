@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative z-10 border-t border-white/[0.08] bg-black/75 backdrop-blur-lg">
+    <footer className="relative z-10 border-t border-white/[0.08] bg-gradient-to-b from-black/25 via-black/65 to-black/90 backdrop-blur-md">
       {/* Subtle crimson top accent line */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF1010]/60 to-transparent" />
 
@@ -44,9 +44,9 @@ export const Footer: React.FC = () => {
                   rel={social.href.startsWith('mailto:') ? undefined : 'noreferrer'}
                   aria-label={social.label}
                   title={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] text-white/75 transition-all hover:-translate-y-0.5 hover:border-[#FF1010]/70 hover:bg-[#FF1010]/15 hover:text-white hover:shadow-[0_0_20px_rgba(255,16,16,0.35)]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] text-white/75 transition-all hover:-translate-y-0.5 hover:border-[#FF1010]/70 hover:bg-[#FF1010]/15 hover:text-white hover:shadow-[0_0_20px_rgba(255,16,16,0.35)]"
                 >
-                  <Icon size={17} />
+                  <Icon size={18} />
                 </a>
               );
             }
@@ -55,9 +55,9 @@ export const Footer: React.FC = () => {
                 key={social.label}
                 title={`${social.label} (${social.handle} in src/data/portfolio.ts)`}
                 aria-label={`${social.label} URL not configured yet`}
-                className="flex h-10 w-10 cursor-default items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.015] text-white/25"
+                className="flex h-11 w-11 cursor-default items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.015] text-white/25"
               >
-                <Icon size={17} />
+                <Icon size={18} />
               </span>
             );
           })}
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
         <button
           type="button"
           onClick={scrollToTop}
-          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-tech text-[11px] font-bold uppercase tracking-[0.22em] text-white/80 transition-all hover:border-[#FF1010]/70 hover:bg-[#FF1010]/15 hover:text-white hover:shadow-[0_0_22px_rgba(255,16,16,0.3)]"
+          className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 font-tech text-[11px] font-bold uppercase tracking-[0.22em] text-white/80 transition-all hover:border-[#FF1010]/70 hover:bg-[#FF1010]/15 hover:text-white hover:shadow-[0_0_22px_rgba(255,16,16,0.3)]"
         >
           <span>Top</span>
           <ArrowUp size={14} className="transition-transform group-hover:-translate-y-0.5" />

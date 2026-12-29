@@ -52,12 +52,12 @@ export const Services: React.FC = () => {
 
                 <div className="flex shrink-0 items-center gap-3">
                   {service.tag && (
-                    <span className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
+                    <span className="hidden font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-white/60 sm:inline-block">
                       {service.tag}
                     </span>
                   )}
                   <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full border ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-full border sm:h-6 sm:w-6 ${
                       isOpen
                         ? 'rotate-45 border-[#FF1818] bg-[#FF1818] text-white'
                         : 'border-white/20 text-white/60'
@@ -69,7 +69,7 @@ export const Services: React.FC = () => {
               </button>
 
               {isOpen && (
-                <div className="border-t border-white/[0.07] px-5 pb-4 pt-3 pl-11">
+                <div className="border-t border-white/[0.07] px-4 pb-4 pt-3 sm:px-5 sm:pl-11">
                   <p className="text-xs text-[#C0B8B8]">{service.summary}</p>
                   <ul className="mt-2.5 space-y-1.5">
                     {service.details.map((d) => (

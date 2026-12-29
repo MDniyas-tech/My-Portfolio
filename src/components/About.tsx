@@ -27,11 +27,11 @@ export const About: React.FC = () => {
               ))}
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.08] pt-4">
+            <div className="mt-4 grid grid-cols-1 gap-2 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
               {PORTFOLIO_CONFIG.aboutHighlights.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-[11px] font-medium text-white/80">
+                <div key={item} className="flex items-center gap-2 text-xs font-medium text-white/85 sm:text-[11px]">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF1818] shadow-[0_0_8px_#FF1818]" />
-                  <span className="truncate">{item}</span>
+                  <span>{item}</span>
                 </div>
               ))}
             </div>

@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen w-full items-center overflow-hidden pt-16"
+      className="relative flex min-h-[100svh] w-full items-start overflow-hidden pt-24 pb-8 md:min-h-screen md:items-center md:pt-16 md:pb-0"
     >
       {/* Subtle ambient hero-scoped crimson wash */}
       <div
@@ -36,8 +36,8 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
         <HeroPortrait ready={ready} />
       </div>
 
-      {/* Static diagonal SVG accent lines */}
-      <LightStreaks variant="hero" className="z-[3]" />
+      {/* Static diagonal SVG accent lines (desktop only for clean mobile readability) */}
+      <LightStreaks variant="hero" className="z-[3] hidden md:block" />
 
       {/* Subtle bottom fade into Stats Strip */}
       <div
@@ -63,11 +63,11 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
             {PORTFOLIO_CONFIG.heroRoles[0]} &amp; {PORTFOLIO_CONFIG.heroRoles[1]}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => scrollTo('projects')}
-              className="btn-crimson-glow inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-white"
+              className="btn-crimson-glow inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-6 py-3 font-heading text-xs font-bold uppercase tracking-[0.14em] text-white md:min-h-0 md:px-5 md:py-2.5 md:text-[11px]"
             >
               <span>View Work</span>
               <ArrowDownRight size={14} />
@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
             <button
               type="button"
               onClick={() => scrollTo('contact')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-5 py-2.5 font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-white/90 backdrop-blur-md hover:border-[#FF1010]/75 hover:bg-[#FF1010]/15 hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-6 py-3 font-heading text-xs font-bold uppercase tracking-[0.14em] text-white/90 backdrop-blur-md hover:border-[#FF1010]/75 hover:bg-[#FF1010]/15 hover:text-white md:min-h-0 md:px-5 md:py-2.5 md:text-[11px]"
             >
               <Mail size={13} className="text-[#FF3A12]" />
               <span>Contact</span>
@@ -85,11 +85,11 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
         </div>
 
         {/* Mobile Portrait (transparent PNG cutout with subtle matching maroon-crimson glow) */}
-        <div className="mt-8 flex justify-center md:hidden">
+        <div className="mt-7 flex justify-center md:hidden">
           <img
             src={PORTFOLIO_CONFIG.heroImage}
             alt={`${PORTFOLIO_CONFIG.brandName} portrait`}
-            className="h-auto w-full max-w-[300px] object-contain"
+            className="h-auto w-full max-w-[320px] object-contain"
             style={{
               filter:
                 'drop-shadow(0 0 16px rgba(186,24,52,0.42)) drop-shadow(0 0 36px rgba(132,10,30,0.3)) drop-shadow(0 18px 36px rgba(0,0,0,0.58))',

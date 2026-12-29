@@ -61,7 +61,7 @@ export const Skills: React.FC = () => {
           <span className="red-dot">.</span>
         </h3>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
+        <div className="mt-6 grid w-full grid-cols-4 gap-x-2 gap-y-5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5">
           {PORTFOLIO_CONFIG.arsenal.map((tool) => (
             <div key={tool.id} className="flex flex-col items-center gap-1.5">
               <div

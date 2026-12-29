@@ -98,58 +98,68 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white transition hover:border-[#FF1010]/60 hover:text-[#FF2020] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white transition hover:border-[#FF1010]/60 hover:text-[#FF2020] lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile Dropdown Navigation with full-screen dimmed backdrop so Hero CTAs never bleed through */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/[0.08] bg-black/95 backdrop-blur-2xl lg:hidden"
-          >
-            <div className="flex flex-col gap-1 px-6 py-5">
-              {PORTFOLIO_CONFIG.navLinks.map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.id);
-                    }}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 font-tech text-sm font-semibold uppercase tracking-[0.2em] transition ${
-                      isActive
-                        ? 'bg-[#FF1010]/15 text-white'
-                        : 'text-white/70 hover:bg-white/[0.05] hover:text-white'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF1010] shadow-[0_0_8px_#FF1010]" />
-                    )}
-                  </a>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => handleNavClick('contact')}
-                className="btn-crimson-glow mt-3 w-full rounded-full py-2.5 font-tech text-xs font-bold uppercase tracking-[0.2em] text-white"
-              >
-                {PORTFOLIO_CONFIG.navCtaLabel}
-              </button>
-            </div>
-          </motion.div>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 top-16 z-40 bg-black/80 backdrop-blur-md lg:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="relative z-50 overflow-hidden border-t border-white/[0.08] bg-[#0a0202] shadow-[0_24px_60px_rgba(0,0,0,0.85)] lg:hidden"
+            >
+              <div className="flex flex-col gap-1 px-6 py-5">
+                {PORTFOLIO_CONFIG.navLinks.map((link) => {
+                  const isActive = activeSection === link.id;
+                  return (
+                    <a
+                      key={link.id}
+                      href={`#${link.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(link.id);
+                      }}
+                      className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 font-tech text-sm font-semibold uppercase tracking-[0.2em] transition ${
+                        isActive
+                          ? 'bg-[#FF1010]/15 text-white'
+                          : 'text-white/75 hover:bg-white/[0.05] hover:text-white'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF1010] shadow-[0_0_8px_#FF1010]" />
+                      )}
+                    </a>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('contact')}
+                  className="btn-crimson-glow mt-3 min-h-[44px] w-full rounded-full py-2.5 font-tech text-xs font-bold uppercase tracking-[0.2em] text-white"
+                >
+                  {PORTFOLIO_CONFIG.navCtaLabel}
+                </button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

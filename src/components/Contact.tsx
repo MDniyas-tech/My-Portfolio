@@ -79,7 +79,7 @@ export const Contact: React.FC = () => {
   };
 
   const inputBase =
-    'w-full rounded-md border bg-[#0e0404]/85 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:ring-1 sm:text-[13px]';
+    'w-full rounded-md border bg-[#0e0404]/85 px-3.5 py-3 text-base text-white placeholder:text-white/30 focus:outline-none focus:ring-1 sm:py-2.5 sm:text-[13px]';
 
   return (
     <section
@@ -154,22 +154,24 @@ export const Contact: React.FC = () => {
           <button
             type="button"
             onClick={handleCopy}
-            className="group inline-flex items-center gap-2.5 rounded-lg border border-white/15 bg-[#120505]/75 px-3 py-2 backdrop-blur-md hover:border-[#FF1818]/55"
+            className="group inline-flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg border border-white/15 bg-[#120505]/75 px-3.5 py-2.5 backdrop-blur-md hover:border-[#FF1818]/55 sm:w-auto sm:justify-start"
             aria-label="Copy direct contact email"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FF1010]/18 text-[#FF3A12]">
-              <Mail size={13} />
+            <span className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FF1010]/18 text-[#FF3A12] sm:h-6 sm:w-6">
+                <Mail size={14} />
+              </span>
+              <div className="text-left">
+                <p className="font-heading text-[9px] font-bold uppercase tracking-[0.18em] text-white/45">
+                  {PORTFOLIO_CONFIG.contactDirectLabel}
+                </p>
+                <p className="text-xs font-medium text-white/90 sm:text-[11px]">
+                  {PORTFOLIO_CONFIG.contactDirectValue}
+                </p>
+              </div>
             </span>
-            <div className="text-left">
-              <p className="font-heading text-[9px] font-bold uppercase tracking-[0.18em] text-white/45">
-                {PORTFOLIO_CONFIG.contactDirectLabel}
-              </p>
-              <p className="text-[11px] font-medium text-white/90">
-                {PORTFOLIO_CONFIG.contactDirectValue}
-              </p>
-            </div>
             <span className="ml-1 text-white/40 group-hover:text-white">
-              {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={12} />}
+              {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={13} />}
             </span>
           </button>
         </div>
@@ -288,7 +290,7 @@ export const Contact: React.FC = () => {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="btn-crimson-glow inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-white disabled:opacity-60"
+              className="btn-crimson-glow inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-7 py-3 font-heading text-xs font-bold uppercase tracking-[0.14em] text-white disabled:opacity-60 sm:w-auto sm:py-2.5 sm:text-[11px]"
             >
               {status === 'submitting' ? (
                 <>

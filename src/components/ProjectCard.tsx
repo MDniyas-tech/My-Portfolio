@@ -22,17 +22,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
     >
       <ProjectPreview project={project} />
 
-      {/* Subtle hover-only dark gradient & crisp title reveal keeping resting state pure & colorful */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+      {/* Always visible on mobile touch screens; hover-only on desktop to keep resting desktop grid pure & colorful */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3 opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
         <div className="flex items-end justify-between gap-2">
           <div className="min-w-0">
-            <p className="truncate font-heading text-xs font-bold tracking-tight text-white">
+            <p className="truncate font-heading text-sm font-bold tracking-tight text-white md:text-xs">
               {project.title}
             </p>
-            <p className="truncate text-[10px] text-white/70">{project.subtitle}</p>
+            <p className="truncate text-[11px] text-white/75 md:text-[10px]">{project.subtitle}</p>
           </div>
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF1010] text-white shadow-[0_0_12px_rgba(255,16,16,0.8)]">
-            <ArrowUpRight size={13} />
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF1010] text-white shadow-[0_0_12px_rgba(255,16,16,0.8)] md:h-6 md:w-6">
+            <ArrowUpRight size={14} />
           </span>
         </div>
       </div>
