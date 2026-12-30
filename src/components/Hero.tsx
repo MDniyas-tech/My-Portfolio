@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full items-start overflow-hidden pt-24 pb-8 md:min-h-screen md:items-center md:pt-16 md:pb-0"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-24 pb-0 md:min-h-screen md:flex-row md:items-center md:pt-16"
     >
       {/* Subtle ambient hero-scoped crimson wash */}
       <div
@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
       />
 
       {/* Left Typography & Compact Pill Actions */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-6 sm:px-10 md:flex-initial lg:px-12">
         <div className="max-w-lg">
           <p className="mb-2 font-heading text-[11px] font-bold uppercase tracking-[0.28em] text-[#FF3A12]">
             {PORTFOLIO_CONFIG.eyebrow}
@@ -84,19 +84,19 @@ export const Hero: React.FC<HeroProps> = ({ ready }) => {
           </div>
         </div>
 
-        {/* Mobile Portrait (transparent PNG cutout with subtle matching maroon-crimson glow) */}
-        <div className="mt-7 flex justify-center md:hidden">
+        {/* Mobile Portrait — bigger, dead-center, anchored flush at bottom */}
+        <div className="-mx-6 mt-2 flex w-[calc(100%+3rem)] items-end justify-center overflow-hidden sm:-mx-10 sm:w-[calc(100%+5rem)] md:hidden">
           <img
             src={PORTFOLIO_CONFIG.heroImage}
             alt={`${PORTFOLIO_CONFIG.brandName} portrait`}
-            className="h-auto w-full max-w-[320px] object-contain"
+            className="block h-auto max-h-[66svh] w-[112%] max-w-none origin-bottom object-contain object-bottom"
             style={{
               filter:
-                'drop-shadow(0 0 16px rgba(186,24,52,0.42)) drop-shadow(0 0 36px rgba(132,10,30,0.3)) drop-shadow(0 18px 36px rgba(0,0,0,0.58))',
+                'drop-shadow(0 0 18px rgba(186,24,52,0.44)) drop-shadow(0 0 40px rgba(132,10,30,0.32)) drop-shadow(0 18px 36px rgba(0,0,0,0.58))',
               WebkitMaskImage:
-                'linear-gradient(180deg, black 0%, black 90%, transparent 100%)',
+                'linear-gradient(180deg, black 0%, black 92%, transparent 100%)',
               maskImage:
-                'linear-gradient(180deg, black 0%, black 90%, transparent 100%)',
+                'linear-gradient(180deg, black 0%, black 92%, transparent 100%)',
             }}
           />
         </div>
